@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Super ❤️</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body, html{width:100%; height:100%; font-family: Arial; overflow-x:hidden; text-align:center; background:#ffecd2;}
+
+/* Login Screen */
+#loginScreen{
+  position:fixed; width:100%; height:100%; background:#ff9a9e; 
+  display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:10;
+}
+#loginScreen input{
+  padding:15px; font-size:18px; border-radius:10px; border:none; margin-bottom:15px;
+}
+#loginScreen button{
+  padding:15px 25px; font-size:18px; border:none; border-radius:10px; background:#ff4081; color:white; cursor:pointer;
+}
+
+/* Confetti / الزينة الملونة */
+.confetti{
+  position:fixed; width:15px; height:15px; border-radius:50%; z-index:5; animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  0%{top:-20px; transform:rotate(0deg);}
+  50%{transform:rotate(180deg);}
+  100%{top:100%; transform:rotate(360deg);}
+}
+
+/* Cake Screen */
+#cakeScreen{
+  display:none; width:100%; height:100%; position:relative; justify-content:center; align-items:center; flex-direction:column; display:flex;
+  background:linear-gradient(to bottom, #ffe6e6, #ffb3b3);
+}
+.cakeImg{
+  width:350px; max-width:100%; animation:pop 1.2s ease forwards;
+}
+@keyframes pop{
+  0%{transform:scale(0) rotate(0deg); opacity:0;}
+  100%{transform:scale(1.2) rotate(360deg); opacity:1;}
+}
+
+/* Message Screen */
+#messageScreen{
+  display:none; width:100%; height:100%; background:linear-gradient(to bottom, #ffecd2, #ff9a9e);
+  display:flex; justify-content:center; align-items:center; font-size:36px; font-weight:bold; padding:20px; animation:fadein 1s ease forwards;
+}
+@keyframes fadein{0%{opacity:0;}100%{opacity:1;}}
+@keyframes fadeout{0%{opacity:1;}100%{opacity:0;}}
+
+/* Gallery Screen */
+#galleryScreen{display:none; padding:20px; background:#fff;}
+/* Navbar for gallery */
+#galleryNav{
+  display:flex; justify-content:center; margin-bottom:20px; gap:15px;
+}
+#galleryNav button{
+  padding:10px 20px; border:none; border-radius:10px; background:#ff4081; color:white; font-weight:bold; cursor:pointer;
+}
+#galleryNav button.active{background:#ff9a9e; color:#ff4081;}
+
+/* Cards */
+.card{
+  background:#ff9a9e; border-radius:15px; padding:15px; margin:15px 0; animation:slideUp 1s ease forwards; transition: transform 0.3s;
+}
+.card img{width:100%; border-radius:10px;}
+.card:hover{transform: scale(1.05) rotate(2deg);}
+@keyframes slideUp{0%{opacity:0; transform:translateY(50px);} 100%{opacity:1; transform:translateY(0);}}
+
+/* Parallax effect for fun */
+.parallax{
+  position:absolute; width:100%; height:100%; top:0; left:0; background-repeat:no-repeat; background-position:center; background-size:cover; z-index:-1;
+  animation:float 6s ease-in-out infinite alternate;
+}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-20px);}}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="loginScreen">
+<h1> Enter the password ❤️</h1>
+<input type="password" id="password" placeholder="Password">
+<button onclick="checkPassword()">send يا قلبى</button>
+</div>
+
+<!-- Cake Screen -->
+<div id="cakeScreen">
+    <img src="cake_1-removebg-preview.png" alt="Cake" class="cakeImg">
+<audio id="birthdaySong" loop>
+  <source src="nastelbom-happy-birthday-471481.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- Message -->
+<div id="messageScreen">
+كل سنة وانت أغلى حاجة في حياتي ❤️
+</div>
+
+<!-- Gallery -->
+<div id="galleryScreen">
+<div id="galleryNav">
+  <button class="active" onclick="showGallerySet('love')">الكـوتى مـوتـى كتـكـوتى</button>
+  <button onclick="showGallerySet('memories')">ذكرياتنا</button>
+</div>
+<div id="galleryCards"></div>
+</div>
+
+<script>
+// check password
+function checkPassword() {
+  const pass=document.getElementById('password').value;
+  if(pass==='semo'){
+    document.getElementById('loginScreen').style.display='none';
+    startConfetti();
+    
+    // start music
+    const audio = document.getElementById('birthdaySong');
+    audio.play();
+    
+    showCake();
+  }else{
+    alert('الباسورد غلط 😢 حاول تاني!');
+  }
+}
+
+// confetti function
+function startConfetti(){
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');
+    c.classList.add('confetti');
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360}, 100%, 50%)`;
+    c.style.width=Math.random()*15+5+'px';
+    c.style.height=c.style.width;
+    c.style.animationDuration=3+Math.random()*2+'s';
+    document.body.appendChild(c);
+  }
+}
+
+// show cake
+function showCake(){
+  const cake=document.getElementById('cakeScreen');
+  cake.style.display='flex';
+  setTimeout(()=>{
+    cake.style.display='none';
+    showMessage();
+  },5000);
+}
+
+// show message
+function showMessage(){
+  const msg=document.getElementById('messageScreen');
+  msg.style.display='flex';
+  setTimeout(()=>{
+    msg.style.animation='fadeout 1s forwards';
+    setTimeout(showGallery,1000);
+  },5000);
+}
+
+// show gallery
+function showGallery(){
+  document.getElementById('messageScreen').style.display='none';
+  document.getElementById('galleryScreen').style.display='block';
+  showGallerySet('love'); // عرض الافتراضي "love"
+}
+
+// gallery sets
+const galleries = {
+  love:[
+   'WhatsApp Image 2026-04-06 at 11.30.13 PM.jpeg',
+   'IMG-20251212-WA0036.jpg',
+   'FB_IMG_1770851014601.jpg',
+   'IMG-20250920-WA0308.jpg',
+   'FB_IMG_1770851018710.jpg',
+   'IMG-20251212-WA0033.jpg',
+   'WhatsApp Image 2026-04-06 at 11.22.54 PM.jpeg',
+   'FB_IMG_1770851021509.jpg',
+   'WhatsApp Image 2026-04-06 at 11.21.19 PM.jpeg',
+   'FB_IMG_1770851039306.jpg',
+   'IMG-20251212-WA0034.jpg',
+   'FB_IMG_1770851031912.jpg',
+   'FB_IMG_1770851006048.jpg',
+   'IMG-20251212-WA0035.jpg'
+  ],
+  memories:[
+   'WhatsApp Image 2026-04-06 at 11.21.21 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.19 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.48 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.47 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.46 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.47 PM (1).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.49 PM (1).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.49 PM (2) - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.49 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.50 PM - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.51 PM - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.51 PM (1).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.51 PM (2) - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.46 PM (1) - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.40 PM (1) - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.40 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.21.21 PM (2) - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.21.21 PM (1).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.21.20 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.21.20 PM (1).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.51 PM (2).jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.51 PM.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.53 PM - Copy.jpeg',
+   'WhatsApp Image 2026-04-06 at 11.22.53 PM (1) - Copy.jpeg',
+   'WhatsApp Image 2026-04-07 at 12.57.15 AM.jpeg',
+   'ab4b8e3e-73b5-4710-80e3-1b1617c096c4.png',
+   'FB_IMG_1770568458755.jpg',
+   'IMG-20240430-WA0059.jpg',
+   'FB_IMG_1770741318914.jpg',
+   'IMG-20240517-WA0051.jpg',
+   'IMG-20240520-WA0007.jpg',
+   'IMG-20240520-WA0035.jpg',
+   'IMG-20240517-WA0052.jpg',
+   'IMG-20240606-WA0065.jpg',
+   'IMG-20241216-WA0021.jpg',
+   'IMG-20250122-WA0005.jpg',
+   'IMG-20251001-WA0004.jpg',
+   'IMG-20251003-WA0032(1).jpg',
+   'IMG-20251014-WA0014.jpg',
+   'IMG-20251023-WA0079.jpg',
+   'IMG-20251105-WA0001.jpg',
+   'IMG-20251107-WA0020.jpg',
+   'IMG-20251212-WA0037.jpg',
+   'Messenger_creation_3C8D0217-E647-45EF-AA3F-5593705EFE66.jpeg',
+   'Messenger_creation_26A74B11-FD5E-4553-903F-83931AD26701.jpeg',
+   'Messenger_creation_81D7138E-22BA-4842-B53A-CBA2442A695D.jpeg',
+   'Screenshot_20241216_185529_WhatsApp.jpg',
+   'Screenshot_20251125_015052_Messenger.jpg',
+   'Screenshot_20260212_010951_Instagram.jpg',
+   'Screenshot_20260212_011016_Instagram.jpg',
+   'Snapchat-1127227951.jpg',
+   'WhatsApp Image 2026-01-11 at 9.40.38 PM.jpeg',
+   'WhatsApp Image 2026-01-11 at 9.40.40 PM.jpeg',
+   'WhatsApp Image 2026-04-07 at 12.57.15 AM.jpeg',
+   
+  ]
+};
+
+function showGallerySet(setName){
+  const cardsDiv = document.getElementById('galleryCards');
+  cardsDiv.innerHTML=''; // تنظيف
+  galleries[setName].forEach(src=>{
+    const card = document.createElement('div');
+    card.classList.add('card');
+    const img = document.createElement('img');
+    img.src=src;
+    card.appendChild(img);
+    cardsDiv.appendChild(card);
+  });
+  // تغيير زرار الاكتيف
+  document.querySelectorAll('#galleryNav button').forEach(btn=>btn.classList.remove('active'));
+  document.querySelector(`#galleryNav button[onclick="showGallerySet('${setName}')"]`).classList.add('active');
+}
+</script>
+</body>
+</html>
